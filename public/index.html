@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>نظام غسيل وتشحيم</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header><h1>نظام محطة الغسيل والتشحيم</h1></header>
+
+    <section class="login" id="loginSection">
+      <h2>تسجيل الدخول (تجريبي)</h2>
+      <form id="loginForm">
+        <input name="username" placeholder="اسم المستخدم" required>
+        <input name="password" type="password" placeholder="كلمة السر" required>
+        <button>دخول</button>
+      </form>
+      <p>مستخدم تجريبي: <strong>admin</strong> / 123456</p>
+    </section>
+
+    <section id="appSection" class="hidden">
+      <div class="topbar">
+        <div id="userInfo"></div>
+        <button id="logoutBtn">خروج</button>
+      </div>
+
+      <div class="form-card">
+        <h3>إضافة عملية جديدة</h3>
+        <form id="saleForm" enctype="multipart/form-data">
+          <input name="truck_number" placeholder="رقم الشاحنة" required>
+          <input name="phone" placeholder="رقم الهاتف">
+          <select name="service_type">
+            <option>غسيل كامل</option>
+            <option>نص غسيل</option>
+            <option>تبديل زيوت</option>
+            <option>إضافات</option>
+          </select>
+          <input name="additions" placeholder="تفاصيل إضافات">
+          <select name="payment_method">
+            <option>كاش</option>
+            <option>بطاقة</option>
+            <option>تحويل بنكي</option>
+          </select>
+          <label>وقت الدخول</label>
+          <input name="entry_time" type="datetime-local">
+          <label>وقت الخروج</label>
+          <input name="exit_time" type="datetime-local">
+          <input name="image" type="file" accept="image/*">
+          <button>حفظ</button>
+        </form>
+      </div>
+
+      <div class="filters">
+        <input id="q" placeholder="بحث برقم الشاحنة أو الهاتف">
+        <select id="serviceFilter"><option value="">الكل</option><option>غسيل كامل</option><option>نص غسيل</option><option>تبديل زيوت</option><option>إضافات</option></select>
+        <button id="filterBtn">تحديث</button>
+        <button id="exportBtn">تصدير CSV</button>
+      </div>
+
+      <div id="stats"></div>
+
+      <table id="salesTable">
+        <thead><tr><th>#</th><th>رقم الشاحنة</th><th>الهاتف</th><th>الخدمة</th><th>الإضافات</th><th>دفع</th><th>دخول</th><th>خروج</th><th>صورة</th><th>إجراءات</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer>مصدر: نظام تجريبي — يمكنك ربطه بقاعدة بيانات خارجية أو S3</footer>
+  </div>
+<script src="/app.js"></script>
+</body>
+</html>
